@@ -1,0 +1,46 @@
+local P = game.Players.LocalPlayer
+local H = P.Character:WaitForChild("Humanoid")
+local S = 16
+
+local G = Instance.new("ScreenGui")
+G.Name = "SpeedGui"
+G.Parent = P:WaitForChild("PlayerGui")
+
+local F = Instance.new("Frame")
+F.Parent = G
+F.Size = UDim2.new(0,200,0,120)
+F.Position = UDim2.new(0,10,0,10)
+F.BackgroundColor3 = Color3.fromRGB(40,40,45)
+
+local T = Instance.new("TextLabel")
+T.Parent = F
+T.Size = UDim2.new(1,0,0,30)
+T.Text = "Speed: "..S
+T.TextColor3 = Color3.new(1,1,1)
+T.BackgroundTransparency = 1
+
+local U = Instance.new("TextButton")
+U.Parent = F
+U.Size = UDim2.new(0.45,0,0,40)
+U.Position = UDim2.new(0.03,0,0,40)
+U.Text = "+5"
+
+U.MouseButton1Click:Connect(function()
+	S = S + 5
+	H.WalkSpeed = S
+	T.Text = "Speed: "..S
+end)
+
+local D = Instance.new("TextButton")
+D.Parent = F
+D.Size = UDim2.new(0.45,0,0,40)
+D.Position = UDim2.new(0.52,0,0,40)
+D.Text = "-5"
+
+D.MouseButton1Click:Connect(function()
+	S = math.max(0, S - 5)
+	H.WalkSpeed = S
+	T.Text = "Speed: "..S
+end)
+
+H.WalkSpeed = S
